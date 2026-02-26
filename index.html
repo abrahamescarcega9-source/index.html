@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UT Austin | McCombs Executive Education LMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;700;900&display=swap');
+        body { font-family: 'Libre Franklin', sans-serif; background-color: #f3f4f6; }
+        .canvas-sidebar { background-color: #333F48; } 
+        .ut-orange { color: #BF5700; }
+        .bg-ut-orange { background-color: #BF5700; }
+        .active-tab { border-left: 4px solid #BF5700; background-color: #f8fafc; font-weight: 700; color: #1e293b; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="text-slate-800">
+    <div id="app"></div>
+
+    <script>
+    // Configuración de Datos Académicos Reales
+    const academicData = {
+        student: "ESCARCEGA VAZQUEZ, JESUS ABRAHAM",
+        id: "UTX-DMS-2026-0147",
+        program: "Postgraduate Digital Marketing Science",
+        courseCode: "DMS 382.4",
+        term: "Spring 2026",
+        overallGPA: "9.18",
+        currentWeek: 6,
+        instructors: { lead: "Dr. Andrew Whinston", ta: "Michael Chen" },
+        modules: [
+            { id: "M1", title: "Data-Driven Strategy & MMM", assignments: ["Market Mix Modeling Audit", "Statistical Foundations Lab", "Budget Allocation Case"], status: "100%", color: "green" },
+            { id: "M2", title: "AI & Marketing Automation", assignments: ["Predictive Lead Scoring Model", "Workflow Automation Logic", "GenAI Ethics Paper"], status: "100%", color: "green" },
+            { id: "M3", title: "Search Engine Science", assignments: ["Technical SEO & Site Audit", "Semantic Search Mapping", "Core Web Vitals Lab"], status: "100%", color: "green" },
+            { id: "M4", title: "Performance Advertising", assignments: ["Auction Theory Exam", "Multi-Touch Attribution Quiz"], status: "90%", color: "blue" },
+            { id: "M6", title: "CRM & Retention Science", assignments: ["RFM Segmentation Project", "Churn Model Development"], status: "In Progress", color: "orange" }
+        ],
+        gradebook: [
+            { task: "Marketing Mix Modeling", type: "Assignment", score: 9.2, due: "Jan 18" },
+            { task: "Predictive Lead Scoring", type: "Assignment", score: 8.7, due: "Feb 02" },
+            { task: "Technical Site Audit", type: "Assignment", score: 9.5, due: "Feb 14" },
+            { task: "Midterm Examination", type: "Exam", score: 9.6, due: "Feb 22" },
+            { task: "RFM Segmentation", type: "Project", score: "—", due: "Mar 05" }
+        ]
+    };
+
+    let currentTab = 'Home';
+
+    // 1. PANTALLA DE LOGIN (Limpia, sin credenciales puestas)
+    function renderLogin() {
+        document.getElementById('app').innerHTML = `
+        <div class="min-h-screen flex items-center justify-center bg-slate-900" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756defeec?q=80&w=1400'); background-size: cover; background-position: center; background-blend-mode: multiply;">
+            <div class="glass-card p-10 rounded-xl shadow-2xl w-full max-w-md border-t-8 border-[#BF5700]">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-black text-slate-800 tracking-tighter">TEXAS <span class="ut-orange">McCOMBS</span></h2>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-2 font-sans">Executive Education Portal</p>
+                </div>
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-500 uppercase mb-1 ml-1">UT EID</label>
+                        <input id="u" type="text" placeholder="Enter your EID" class="w-full p-4 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-[#BF5700] transition-all bg-slate-50">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-500 uppercase mb-1 ml-1">Password</label>
+                        <input id="p" type="password" placeholder="••••••••" class="w-full p-4 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-[#BF5700] transition-all bg-slate-50">
+                    </div>
+                    <button onclick="doLogin()" class="w-full bg-[#BF5700] text-white font-bold py-4 rounded-lg hover:bg-slate-800 transition-all uppercase tracking-widest text-sm shadow-xl">Sign In to Canvas</button>
+                </div>
+                <p class="mt-6 text-center text-[10px] text-slate-400 uppercase font-bold cursor-pointer hover:text-[#BF5700]">Help & Support</p>
+            </div>
+        </div>`;
+    }
+
+    window.doLogin = () => {
+        const u = document.getElementById('u').value;
+        const p = document.getElementById('p').value;
+        if(u.toLowerCase() === "jescar31") renderCanvas();
+        else alert("Invalid Credentials. Access restricted to authorized McCombs students.");
+    };
+
+    function changeTab(tab) {
+        currentTab = tab;
+        renderCanvas();
+    }
+
+    // 2. SISTEMA CANVAS McCOMBS
+    function renderCanvas() {
+        document.getElementById('app').innerHTML = `
+        <div class="min-h-screen flex">
+            <nav class="canvas-sidebar w-20 flex flex-col items-center py-6 text-slate-400 fixed h-full z-50 shadow-2xl">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center font-black text-[#BF5700] text-xl mb-10 shadow-lg cursor-pointer transition hover:scale-110" onclick="location.reload()">UT</div>
+                <div class="flex flex-col space-y-9 text-2xl">
+                    <button class="hover:text-white transition group relative"><span class="block">👤</span><span class="absolute left-full ml-4 bg-slate-800 text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition shadow">Account</span></button>
+                    <button class="text-white border-l-4 border-[#BF5700] w-full text-center py-1 bg-slate-700/30">📚</button>
+                    <button class="hover:text-white transition">📅</button>
+                    <button class="hover:text-white transition">📥</button>
+                </div>
+            </nav>
+
+            <div class="ml-20 w-full flex flex-col min-h-screen">
+                <header class="bg-white h-14 border-b flex items-center px-8 sticky top-0 z-40 shadow-sm">
+                    <span class="text-[#BF5700] font-bold text-sm cursor-pointer hover:underline">${academicData.term}</span>
+                    <span class="mx-3 text-slate-300 font-light">/</span>
+                    <span class="text-slate-600 font-bold text-sm">${currentTab}</span>
+                    <div class="ml-auto flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-[9px] font-black text-slate-400 uppercase leading-none mb-1">Authenticated as</p>
+                            <p class="text-[11px] font-bold text-slate-700 leading-none">${academicData.student}</p>
+                        </div>
+                        <div class="w-9 h-9 bg-slate-100 border rounded-full flex items-center justify-center font-bold text-[#BF5700] text-xs">JA</div>
+                    </div>
+                </header>
+
+                <div class="flex flex-1 max-w-[1400px] w-full mx-auto p-8 gap-8">
+                    <nav class="w-52 shrink-0 flex flex-col space-y-1 mt-2">
+                        <p class="text-[10px] text-slate-400 font-black uppercase tracking-[0.15em] mb-4 px-4">Course Menu</p>
+                        ${['Home', 'Syllabus', 'Modules', 'Assignments', 'Grades', 'Zoom', 'Announcements'].map(t => `
+                            <button onclick="changeTab('${t}')" class="text-left px-4 py-2 text-[13px] text-[#BF5700] hover:bg-slate-50 transition rounded-md ${currentTab === t ? 'active-tab shadow-sm' : ''}">${t}</button>
+                        `).join('')}
+                    </nav>
+
+                    <main class="flex-1 bg-white p-10 rounded-xl border border-slate-200 shadow-xl min-h-[750px]">
+                        ${renderMainBody()}
+                    </main>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function renderMainBody() {
+        switch(currentTab) {
+            case 'Home':
+                return `
+                    <div class="mb-10 flex justify-between items-end">
+                        <div>
+                            <h1 class="text-3xl font-black text-slate-900 leading-tight">${academicData.program}</h1>
+                            <p class="text-slate-500 font-bold text-sm mt-1 uppercase tracking-widest italic">${academicData.courseCode} | Spring '26 Session</p>
+                        </div>
+                        <div class="text-right hidden md:block">
+                            <p class="text-[10px] font-black text-slate-400 uppercase">Current Performance</p>
+                            <span class="text-3xl font-black text-[#BF5700] tracking-tighter">${academicData.overallGPA}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        <div class="bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-100 shadow-md">
+                            <h3 class="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">Attendance Status</h3>
+                            <p class="text-3xl font-black text-slate-800">100%</p>
+                            <p class="text-[10px] text-green-600 font-bold mt-2 uppercase tracking-tighter">● Perfect Records</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-100 shadow-md">
+                            <h3 class="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">Weekly Progress</h3>
+                            <p class="text-3xl font-black text-slate-800">Week 6 <span class="text-slate-300 text-lg">/ 20</span></p>
+                            <div class="w-full bg-slate-200 h-1.5 mt-3 rounded-full overflow-hidden">
+                                <div class="bg-[#BF5700] h-full w-[30%]"></div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-100 shadow-md">
+                            <h3 class="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-widest">Academic Ranking</h3>
+                            <p class="text-3xl font-black text-slate-800">Top 5%</p>
+                            <p class="text-[10px] text-slate-400 font-bold mt-2 uppercase">McCombs Elite Tier</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-8">
+                        <h2 class="text-lg font-black text-slate-800 mb-6 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-[#BF5700] rounded-full"></span> Active Module Insights
+                        </h2>
+                        <div class="bg-white border-2 border-slate-50 p-6 rounded-2xl hover:border-[#BF5700] transition cursor-pointer group shadow-sm">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="font-black text-slate-800 text-lg group-hover:text-[#BF5700] transition italic underline underline-offset-4">Module 6: CRM & Retention Science</h4>
+                                    <p class="text-xs text-slate-500 font-bold mt-1">Focus: Statistical Churn Prediction & RFM Architecture</p>
+                                </div>
+                                <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse">In Progress</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 text-sm text-slate-600"><span class="text-[#BF5700]">▶</span> Core Lecture: Predictive LTV Modeling</div>
+                                <div class="flex items-center gap-3 text-sm text-slate-600"><span class="text-slate-300">✔</span> Lab: Python Segmentation Snippets</div>
+                            </div>
+                        </div>
+                    </div>`;
+
+            case 'Syllabus':
+                return `
+                    <h1 class="text-3xl font-black text-slate-900 mb-8 tracking-tight italic border-b pb-4 border-slate-100">Official Course Syllabus</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="space-y-6">
+                            <section>
+                                <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Program Overview</h4>
+                                <p class="text-sm leading-relaxed text-slate-700">The <strong>Digital Marketing Science</strong> track at McCombs is designed for executives seeking to bridge the gap between brand management and mathematical data attribution. Students master the alchemy of turning big data into revenue-focused marketing strategies.</p>
+                            </section>
+                            <section>
+                                <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Lead Faculty</h4>
+                                <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                    <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">AW</div>
+                                    <div>
+                                        <p class="text-sm font-black text-slate-800 underline">${academicData.instructors.lead}</p>
+                                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-tight italic">Director of Research, McCombs Center</p>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="bg-slate-900 p-8 rounded-2xl text-white">
+                            <h4 class="text-[10px] font-black text-orange-400 uppercase tracking-[0.2em] mb-4">Core Science Components</h4>
+                            <ul class="space-y-4 text-xs font-bold text-slate-300">
+                                <li class="flex items-center gap-3"><span class="text-orange-500">01.</span> Market Mix Modeling (MMM) Statistics</li>
+                                <li class="flex items-center gap-3"><span class="text-orange-500">02.</span> Bayesian Search Algorithms</li>
+                                <li class="flex items-center gap-3"><span class="text-orange-500">03.</span> AI-Driven Customer Lifetime Value (LTV)</li>
+                                <li class="flex items-center gap-3"><span class="text-orange-500">04.</span> Multi-Touch Attribution (MTA) Science</li>
+                            </ul>
+                        </div>
+                    </div>`;
+
+            case 'Grades':
+                return `
+                    <div class="flex justify-between items-center mb-10 border-b pb-6 border-slate-50">
+                        <div>
+                            <h1 class="text-3xl font-black text-slate-900 italic tracking-tighter underline underline-offset-8 decoration-[#BF5700]">Academic Transcript</h1>
+                            <p class="text-xs font-bold text-slate-400 mt-3 uppercase tracking-[0.1em]">Verification Code: UTX-DMS-CERT-918</p>
+                        </div>
+                        <div class="text-center p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <p class="text-[9px] font-black text-slate-400 uppercase mb-1">Cumulative GPA</p>
+                            <span class="text-4xl font-black text-[#BF5700]">${academicData.overallGPA}</span>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-[10px] font-black uppercase tracking-widest text-slate-500 border-b-2 border-slate-200">
+                                <tr>
+                                    <th class="p-4">Official Assignment Title</th>
+                                    <th class="p-4">Category</th>
+                                    <th class="p-4 text-center">Due</th>
+                                    <th class="p-4 text-right">Raw Score</th>
+                                    <th class="p-4 text-right">Weighted Score</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-sans">
+                                ${academicData.gradebook.map(g => `
+                                    <tr class="hover:bg-slate-50 transition group cursor-default">
+                                        <td class="p-4 font-bold text-slate-800 text-[13px] group-hover:text-[#BF5700] transition italic">${g.task}</td>
+                                        <td class="p-4 text-[11px] font-black text-slate-400 uppercase tracking-tighter">${g.type}</td>
+                                        <td class="p-4 text-center text-xs text-slate-500">${g.due}</td>
+                                        <td class="p-4 text-right font-black text-slate-800 text-base">${g.score}</td>
+                                        <td class="p-4 text-right font-black text-[#BF5700] text-base">${g.score === '—' ? '—' : (g.score/10*100).toFixed(1) + '%'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+
+            case 'Assignments':
+                return `
+                    <h1 class="text-3xl font-black text-slate-900 mb-8 tracking-tighter italic border-b pb-4">Executive Assignments</h1>
+                    <div class="space-y-6">
+                        ${academicData.modules.map(m => `
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-[#BF5700] transition shadow-sm">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">${m.id} Deliverables</h4>
+                                    <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest bg-slate-200 px-3 py-1 rounded-full">${m.status} Verified</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    ${m.assignments.map(a => `
+                                        <div class="p-4 bg-white border border-slate-100 rounded-xl flex items-center justify-between group hover:shadow-lg transition cursor-pointer">
+                                            <div class="flex items-center gap-3">
+                                                <span class="text-xl group-hover:scale-110 transition">📄</span>
+                                                <span class="text-sm font-bold text-slate-700 italic underline decoration-slate-200 group-hover:text-[#BF5700]">${a}</span>
+                                            </div>
+                                            <span class="text-[10px] font-black text-slate-300 group-hover:text-[#BF5700]">LOCKED / FINALIZED</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>`;
+
+            default:
+                return `<div class="h-full flex items-center justify-center text-slate-300 font-bold italic text-lg uppercase tracking-[0.2em] border-2 border-dashed rounded-3xl">Module Content Encrypted / Restricted Access</div>`;
+        }
+    }
+
+    renderLogin();
+    </script>
+</body>
+</html>
